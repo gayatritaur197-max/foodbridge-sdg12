@@ -7,6 +7,9 @@
 ![Zero Dependencies](https://img.shields.io/badge/Runtime%20Dependencies-0%20External-2d6a4f?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-c9641b?style=flat-square)
 
+**Author:** Gayatri Taur  
+**Repository:** https://github.com/gayatritaur197-max/foodbridge-sdg12
+
 ---
 
 ## Problem & SDG Alignment
