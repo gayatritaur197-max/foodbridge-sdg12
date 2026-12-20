@@ -1,0 +1,26 @@
+{
+  "name": "foodbridge-sdg12",
+  "version": "1.0.0",
+  "description": "FoodBridge — A full-stack surplus food redistribution and rescue platform supporting UN SDG 12 (Responsible Consumption and Production).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/seed.js",
+    "reset-db": "node src/seed.js --reset",
+    "test": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "keywords": [
+    "sdg12",
+    "food-rescue",
+    "sustainability",
+    "full-stack",
+    "nodejs",
+    "sqlite",
+    "zero-waste"
+  ],
+  "license": "MIT"
+}

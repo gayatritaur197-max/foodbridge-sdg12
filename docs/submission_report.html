@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FoodBridge — UN SDG 12 Full Stack Development Final Project</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 14mm 15mm 14mm;
+    }
+
+    :root {
+      --primary: #1b4332;
+      --primary-mid: #2d6a4f;
+      --primary-light: #e6f4ea;
+      --accent: #c9641b;
+      --sdg12: #bf8b2e;
+      --bg-soft: #f7f8f5;
+      --ink: #1a241f;
+      --muted: #4b5d53;
+      --border: #d5ded7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 9.8pt;
+      background: #fff;
+    }
+
+    /* Cover Page */
+    .cover {
+      page-break-after: always;
+      min-height: 265mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14mm 12mm;
+      border: 1.5pt solid var(--border);
+      border-radius: 10px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(216, 243, 220, 0.72), transparent 42%),
+        radial-gradient(circle at 8% 88%, rgba(253, 240, 229, 0.78), transparent 40%),
+        #fbfaf7;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1pt solid var(--border);
+      padding-bottom: 10pt;
+    }
+
+    .sdg-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8pt;
+      background: #fff;
+      border: 1pt solid #e5d2a7;
+      padding: 5pt 11pt 5pt 6pt;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 8.5pt;
+      color: #7c520a;
+    }
+
+    .sdg-num {
+      background: var(--sdg12);
+      color: #fff;
+      font-weight: 900;
+      padding: 3pt 6pt;
+      border-radius: 4px;
+      font-size: 9pt;
+    }
+
+    .cover-center {
+      margin: 22pt 0;
+    }
+
+    .cover-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 8.5pt;
+      font-weight: 800;
+      color: var(--primary-mid);
+      margin-bottom: 10pt;
+    }
+
+    .cover-title {
+      font-family: Georgia, Cambria, serif;
+      font-size: 38pt;
+      line-height: 1.06;
+      color: var(--primary);
+      margin: 0 0 12pt;
+    }
+
+    .cover-title span {
+      color: var(--accent);
+    }
+
+    .cover-subtitle {
+      font-size: 13pt;
+      color: var(--muted);
+      max-width: 92%;
+      margin: 0 0 22pt;
+      line-height: 1.45;
+    }
+
+    .cover-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9pt;
+      margin-top: 14pt;
+    }
+
+    .cover-metric {
+      background: #fff;
+      border: 1pt solid var(--border);
+      border-radius: 8px;
+      padding: 10pt 9pt;
+      text-align: center;
+    }
+
+    .cover-metric strong {
+      display: block;
+      font-size: 15pt;
+      color: var(--primary);
+    }
+
+    .cover-metric span {
+      font-size: 7.4pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .cover-meta {
+      background: #fff;
+      border: 1pt solid var(--border);
+      border-radius: 8px;
+      padding: 12pt 14pt;
+    }
+
+    .cover-meta table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+    }
+
+    .cover-meta td {
+      border: none;
+      padding: 4pt 6pt;
+      font-size: 9pt;
+      vertical-align: top;
+    }
+
+    .cover-meta td.lbl {
+      width: 30%;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .placeholder {
+      background: #fef3c7;
+      color: #78350f;
+      padding: 1pt 5pt;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    h1.sec-title {
+      font-family: Georgia, Cambria, serif;
+      font-size: 16.5pt;
+      color: var(--primary);
+      margin: 14pt 0 6pt;
+      padding-bottom: 4pt;
+      border-bottom: 1.6pt solid var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 7pt;
+      page-break-after: avoid;
+    }
+
+    h1.sec-title .num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 8.5pt;
+      font-weight: 800;
+      padding: 2pt 6pt;
+      border-radius: 4px;
+    }
+
+    h2.sub-title {
+      font-size: 11pt;
+      color: var(--primary-mid);
+      margin: 10pt 0 4pt;
+      page-break-after: avoid;
+    }
+
+    p { margin: 0 0 6.5pt; color: var(--ink); }
+    ul { margin: 3pt 0 7pt; padding-left: 16pt; }
+    li { margin-bottom: 2.5pt; }
+
+    .callout {
+      background: var(--primary-light);
+      border-left: 3.5pt solid var(--primary-mid);
+      padding: 8pt 10pt;
+      border-radius: 0 6px 6px 0;
+      margin: 8pt 0 10pt;
+      font-size: 9.2pt;
+    }
+
+    .callout-warm {
+      background: #fbf4e4;
+      border-left: 3.5pt solid var(--sdg12);
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9pt;
+      margin: 6pt 0 9pt;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8pt;
+      margin: 6pt 0 9pt;
+    }
+
+    .card {
+      border: 1pt solid var(--border);
+      border-radius: 7px;
+      padding: 8pt 10pt;
+      background: var(--bg-soft);
+      break-inside: avoid;
+    }
+
+    .card h4 {
+      margin: 0 0 3pt;
+      font-size: 9.3pt;
+      color: var(--primary);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 8.6pt;
+      color: var(--muted);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6pt 0 10pt;
+      font-size: 8.5pt;
+      break-inside: avoid;
+    }
+
+    th, td {
+      border: 0.7pt solid var(--border);
+      padding: 5pt 6.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-size: 7.8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:nth-child(even) td { background: #f9faf8; }
+
+    /* Screenshots */
+    .shot-block {
+      margin: 0 0 11pt;
+      border: 1pt solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #fff;
+      break-inside: avoid;
+    }
+
+    .shot-block img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 0.7pt solid var(--border);
+    }
+
+    .shot-caption {
+      padding: 5.5pt 8pt;
+      font-size: 8.2pt;
+      color: var(--muted);
+      background: #f8faf8;
+    }
+
+    .shot-caption strong {
+      color: var(--primary);
+    }
+
+    .page-break { page-break-before: always; }
+
+    .arch-box {
+      border: 1pt solid var(--border);
+      border-radius: 8px;
+      padding: 8pt;
+      background: #fbfcfa;
+      margin: 7pt 0 10pt;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.1pt;
+      background: #eef2ef;
+      padding: 1pt 3.5pt;
+      border-radius: 3px;
+      color: var(--primary);
+    }
+
+    .doc-footer-note {
+      margin-top: 12pt;
+      padding-top: 7pt;
+      border-top: 0.8pt solid var(--border);
+      font-size: 8pt;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <section class="cover">
+    <div class="cover-top">
+      <div style="display:flex;align-items:center;gap:8pt">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="#1B4332"/>
+          <path d="M8 17.5C8 12.5 12.5 8 19.5 8C19.5 15 15 19.5 10 19.5C9.3 19.5 8.6 19.4 8 19.2V17.5Z" fill="#74C69D"/>
+          <path d="M8 20L16 12" stroke="#FAF8F4" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="19.2" cy="19.2" r="2.2" fill="#E07A22"/>
+        </svg>
+        <div>
+          <strong style="font-size:12pt;color:#1b4332;display:block;line-height:1.05">FoodBridge</strong>
+          <small style="font-size:7pt;color:#bf8b2e;font-weight:800;letter-spacing:0.06em">ZERO EDIBLE FOOD WASTED</small>
+        </div>
+      </div>
+      <div class="sdg-tag">
+        <span class="sdg-num">SDG 12</span>
+        Responsible Consumption &amp; Production
+      </div>
+    </div>
+
+    <div class="cover-center">
+      <div class="cover-kicker">Full Stack Development Final Project</div>
+      <h1 class="cover-title">FoodBridge:<br /><span>Surplus Food Rescue</span><br />Platform</h1>
+      <p class="cover-subtitle">
+        A full-stack civic web application connecting restaurants, bakeries, cafeterias, and organic markets with verified NGOs, shelters, and volunteer riders in real time — advancing <strong>UN Sustainable Development Goal 12 (Target 12.3)</strong>.
+      </p>
+
+      <div class="cover-metrics">
+        <div class="cover-metric">
+          <strong>1,435</strong>
+          <span>Demo Meals Rescued</span>
+        </div>
+        <div class="cover-metric">
+          <strong>480 kg</strong>
+          <span>Food Diverted</span>
+        </div>
+        <div class="cover-metric">
+          <strong>1,007.2 kg</strong>
+          <span>CO₂e Avoided</span>
+        </div>
+        <div class="cover-metric">
+          <strong>0 Deps</strong>
+          <span>Pure Node + SQLite</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-meta">
+      <table>
+        <tr>
+          <td class="lbl">Student Name</td>
+          <td><strong>Gayatri Taur</strong></td>
+        </tr>
+        <tr>
+          <td class="lbl">Selected UN SDG</td>
+          <td><strong>SDG 12: Responsible Consumption and Production</strong> (Target 12.3)</td>
+        </tr>
+        <tr>
+          <td class="lbl">Project Title</td>
+          <td>FoodBridge — Surplus Food Redistribution &amp; Rescue Platform</td>
+        </tr>
+        <tr>
+          <td class="lbl">Technology Stack</td>
+          <td>Node.js (REST API), SQLite (<code>node:sqlite</code>), HTML5, CSS3, Modular Vanilla JS</td>
+        </tr>
+        <tr>
+          <td class="lbl">Open Source GitHub Link</td>
+          <td><span class="placeholder">[https://github.com/YOUR-USERNAME/foodbridge-sdg12]</span></td>
+        </tr>
+        <tr>
+          <td class="lbl">Submission Date</td>
+          <td>December 20, 2026 &nbsp;|&nbsp; Portal: <code>leapnextgenscholar.in</code></td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 1 & 2 -->
+  <h1 class="sec-title"><span class="num">01</span> Selected SDG and Reason for Selection</h1>
+  <div class="callout callout-warm">
+    <strong>Selected Goal:</strong> United Nations Sustainable Development Goal <strong>12 — Responsible Consumption and Production</strong><br />
+    <strong>Primary Target:</strong> <em>Target 12.3</em> — By 2030, halve per-capita global food waste at the retail and consumer levels and reduce food losses along production and supply chains.
+  </div>
+  <p>
+    SDG 12 focuses on decoupling economic growth from environmental degradation by improving resource efficiency, promoting sustainable lifestyles, and reducing waste generation across the entire lifecycle of goods — especially food.
+  </p>
+  <p>
+    <strong>Why this issue matters:</strong> Food waste represents a dual humanitarian and climate crisis. According to the UN Environment Programme (UNEP) Food Waste Index, more than 1 billion tonnes of food are wasted globally each year across households, food service, and retail — even while hundreds of millions of people experience daily hunger and food insecurity. Simultaneously, decomposing food waste in landfills emits methane, contributing roughly <strong>8–10% of global greenhouse gas emissions</strong> alongside massive wasted agricultural water, land, and energy.
+  </p>
+  <p>
+    Unlike industrial supply-chain challenges that require multi-year hardware overhauls, <strong>local urban food redistribution can create immediate measurable impact</strong> using accessible full-stack web software. This makes SDG 12 an ideal, high-value focus for a practical web application.
+  </p>
+
+  <h1 class="sec-title"><span class="num">02</span> Problem Statement</h1>
+  <div class="grid-2">
+    <div class="card">
+      <h4>What is the exact problem?</h4>
+      <p>Edible surplus food from bakeries, restaurants, corporate cafeterias, and organic grocery stores is discarded daily because donors lack a fast, trusted, and structured digital system to match time-sensitive batches with nearby charities before spoilage deadlines.</p>
+    </div>
+    <div class="card">
+      <h4>Where does this problem exist?</h4>
+      <p>It is most acute in dense urban neighborhoods with active hospitality hubs, tech parks, catering venues, and retail markets (modeled in FoodBridge across Indiranagar, Koramangala, Whitefield, and Jayanagar) situated within kilometers of underserved shelters.</p>
+    </div>
+    <div class="card">
+      <h4>Who is affected?</h4>
+      <p><strong>1)</strong> Food-insecure families, youth hostels, and shelter residents who miss nutritious meals; <strong>2)</strong> NGOs spending scarce budgets on manual phone coordination; <strong>3)</strong> Businesses facing high waste-hauling fees; and <strong>4)</strong> Urban communities bearing landfill emissions.</p>
+    </div>
+    <div class="card">
+      <h4>Why is it serious &amp; urgent?</h4>
+      <p>Cooked meals and bakery items often have a safe pickup window of just <strong>2–6 hours</strong>. Phone calls, spreadsheets, and ad-hoc WhatsApp messages fail under tight time pressure, causing duplicate trips, missed pickups, allergen confusion, and zero impact tracking.</p>
+    </div>
+  </div>
+  <p>
+    <strong>What happens if left unsolved?</strong> Without scalable digital rescue logistics, edible food will continue entering urban landfills, compounding municipal waste crises, inflating methane emissions, wasting billions of liters of embedded freshwater, and leaving preventable hunger unresolved — putting UN Target 12.3 far out of reach.
+  </p>
+
+  <h1 class="sec-title"><span class="num">03</span> Project Objective</h1>
+  <ul>
+    <li><strong>Enable 60-second surplus listing:</strong> Allow donors to publish edible surplus batches with expiry countdowns, allergen disclosures, dietary tags, and pickup instructions.</li>
+    <li><strong>Guarantee atomic, conflict-free claiming:</strong> Prevent double pickups using database-enforced status transitions and unique pickup verification codes (e.g., <code>FB-K4M9</code>).</li>
+    <li><strong>Coordinate last-mile volunteer transport:</strong> Provide volunteers a dedicated queue of reserved batches needing delivery assistance from donor to NGO.</li>
+    <li><strong>Quantify real environmental &amp; social impact:</strong> Automatically convert every completed rescue into meals saved, kg diverted, CO₂e avoided, water saved, and downloadable CSV records.</li>
+    <li><strong>Demonstrate clean, secure full-stack engineering:</strong> Build a zero-dependency, reproducible Node.js + SQLite web application with salted password hashing, session cookies, RBAC, and automated API verification tests.</li>
+  </ul>
+
+  <!-- SECTION 4: SOLUTION & ARCHITECTURE -->
+  <div class="page-break"></div>
+  <h1 class="sec-title"><span class="num">04</span> Proposed Solution &amp; System Architecture</h1>
+  <p>
+    <strong>FoodBridge</strong> is a full-stack surplus food redistribution platform structured around three verified user roles — <strong>Food Donors</strong>, <strong>Recipient NGOs / Shelters</strong>, and <strong>Volunteer Riders</strong> (plus Operations Admin oversight). It replaces fragmented phone-and-message coordination with one real-time marketplace, pickup verification workflow, and live SDG 12 impact dashboard.
+  </p>
+
+  <div class="arch-box">
+    <svg width="100%" viewBox="0 0 740 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FoodBridge Full-Stack Architecture Diagram">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2d6a4f"/>
+        </marker>
+      </defs>
+      <!-- Client Layer -->
+      <rect x="14" y="20" width="196" height="122" rx="10" fill="#eef5ef" stroke="#2d6a4f" stroke-width="1.5"/>
+      <text x="112" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#1b4332">FRONTEND (SPA)</text>
+      <text x="112" y="60" text-anchor="middle" font-size="9.5" fill="#4b5d53">HTML5 · CSS3 · Vanilla JS</text>
+      <rect x="30" y="72" width="164" height="22" rx="5" fill="#ffffff" stroke="#c5d1c7"/>
+      <text x="112" y="86" text-anchor="middle" font-size="8.8" fill="#1b4332">Home · Marketplace · Post Form</text>
+      <rect x="30" y="100" width="164" height="22" rx="5" fill="#ffffff" stroke="#c5d1c7"/>
+      <text x="112" y="114" text-anchor="middle" font-size="8.8" fill="#1b4332">Role Dashboards · Impact Charts</text>
+
+      <!-- Arrows -->
+      <line x1="210" y1="81" x2="262" y2="81" stroke="#2d6a4f" stroke-width="1.8" marker-end="url(#arr)"/>
+      <text x="236" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="#2d6a4f">REST/JSON</text>
+
+      <!-- Backend Layer -->
+      <rect x="266" y="20" width="218" height="122" rx="10" fill="#fdf6ec" stroke="#c9641b" stroke-width="1.5"/>
+      <text x="375" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#9a430d">NODE.JS API SERVER</text>
+      <text x="375" y="60" text-anchor="middle" font-size="9.5" fill="#6b5038">node:http · node:crypto</text>
+      <rect x="284" y="72" width="182" height="22" rx="5" fill="#ffffff" stroke="#e9c8aa"/>
+      <text x="375" y="86" text-anchor="middle" font-size="8.8" fill="#7c360b">scrypt Auth · Sessions · RBAC</text>
+      <rect x="284" y="100" width="182" height="22" rx="5" fill="#ffffff" stroke="#e9c8aa"/>
+      <text x="375" y="114" text-anchor="middle" font-size="8.8" fill="#7c360b">Validation · CO₂e Engine · CSV</text>
+
+      <!-- Arrows -->
+      <line x1="484" y1="81" x2="534" y2="81" stroke="#2d6a4f" stroke-width="1.8" marker-end="url(#arr)"/>
+      <text x="509" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="#2d6a4f">SQL</text>
+
+      <!-- Database Layer -->
+      <rect x="538" y="20" width="188" height="122" rx="10" fill="#eef5ef" stroke="#1b4332" stroke-width="1.5"/>
+      <text x="632" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#1b4332">SQLITE DATABASE</text>
+      <text x="632" y="60" text-anchor="middle" font-size="9.5" fill="#4b5d53">node:sqlite · WAL Mode</text>
+      <rect x="554" y="72" width="156" height="22" rx="5" fill="#ffffff" stroke="#c5d1c7"/>
+      <text x="632" y="86" text-anchor="middle" font-size="8.8" fill="#1b4332">users · sessions · food_listings</text>
+      <rect x="554" y="100" width="156" height="22" rx="5" fill="#ffffff" stroke="#c5d1c7"/>
+      <text x="632" y="114" text-anchor="middle" font-size="8.8" fill="#1b4332">claims · activity_logs</text>
+    </svg>
+  </div>
+
+  <h2 class="sub-title">End-to-End Rescue Lifecycle</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h4>1. List &amp; Estimate</h4>
+      <p>Donor posts surplus food with quantity, category, expiry time, and allergens. Status starts as <code>available</code>. CO₂e and water savings are computed automatically.</p>
+    </div>
+    <div class="card">
+      <h4>2. Claim &amp; Verify Code</h4>
+      <p>NGO claims a listing atomically (<code>claimed</code>). A unique code like <code>FB-K4M9</code> is generated so only the authorized partner can collect it.</p>
+    </div>
+    <div class="card">
+      <h4>3. Deliver &amp; Measure</h4>
+      <p>Volunteer accepts pickup, transitions state to <code>in_transit</code>, and NGO confirms <code>completed</code>. Analytics and CSV export update instantaneously.</p>
+    </div>
+  </div>
+
+  <h1 class="sec-title"><span class="num">05</span> Project Features</h1>
+  <div class="grid-2">
+    <div class="card">
+      <h4>User Registration, Login &amp; Role Control</h4>
+      <p>Supports Donor, Recipient (NGO), Volunteer, and Admin roles with salted <code>scrypt</code> password hashing and <code>HttpOnly</code> cookie sessions. Includes one-click demo logins for rapid reviewer evaluation.</p>
+    </div>
+    <div class="card">
+      <h4>Live Surplus Marketplace &amp; Smart Filters</h4>
+      <p>Search and filter active food batches by category, neighborhood, dietary tags (Vegetarian, Vegan, Halal, Gluten-Free), and urgency (<code>&lt; 4 hrs</code>), sorted by nearest expiry or meal count.</p>
+    </div>
+    <div class="card">
+      <h4>Surplus Posting with Live CO₂e Calculator</h4>
+      <p>Validated donor form with quick expiry presets (<code>+3h</code>, <code>+6h</code>, <code>+24h</code>), allergen checklists, and a real-time sidebar estimating meals provided, landfill kg diverted, CO₂e avoided, and water saved.</p>
+    </div>
+    <div class="card">
+      <h4>Atomic Claiming &amp; Pickup Verification</h4>
+      <p>Database-guarded conditional update eliminates race conditions when two NGOs click claim simultaneously. Generates an alphanumeric pickup code visible strictly to authorized participants.</p>
+    </div>
+    <div class="card">
+      <h4>Role-Aware Operations Dashboard</h4>
+      <p>Donors track posted listings and confirm handoffs; NGOs monitor active reservations and codes; volunteers claim open delivery runs — each paired with personal impact KPI cards.</p>
+    </div>
+    <div class="card">
+      <h4>SDG 12 Impact Analytics &amp; CSV Export</h4>
+      <p>Displays live SQLite aggregations: category breakdown chart, 4-week meal momentum chart, ecological equivalents (car km offset, trees/month, showers saved), leaderboards, activity feed, and safe CSV export.</p>
+    </div>
+  </div>
+
+  <h1 class="sec-title"><span class="num">06</span> Technology Stack &amp; Database Schema</h1>
+  <table>
+    <thead>
+      <tr><th>Layer</th><th>Technologies Used</th><th>Why Chosen</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Frontend</strong></td><td>HTML5, CSS3, Modular Vanilla JavaScript (SPA)</td><td>Fast load time, responsive mobile/desktop layout, custom SVG food artwork, zero build tooling needed.</td></tr>
+      <tr><td><strong>Backend</strong></td><td>Node.js v24 (<code>node:http</code>, <code>node:crypto</code>, <code>node:fs</code>)</td><td>Zero external runtime dependencies; non-blocking REST API with strict security headers and validation.</td></tr>
+      <tr><td><strong>Database</strong></td><td>SQLite via built-in <code>node:sqlite</code> (WAL + Foreign Keys)</td><td>ACID transactions, zero-config embedded persistence, relational integrity across 5 normalized tables.</td></tr>
+      <tr><td><strong>Security</strong></td><td><code>scryptSync</code> + salt, <code>timingSafeEqual</code>, RBAC, XSS escaping</td><td>Protects credentials, prevents SQL injection (prepared statements), stops unauthorized claim access &amp; CSV formula injection.</td></tr>
+      <tr><td><strong>QA &amp; Docs</strong></td><td>In-process Node test suite + Headless Chrome CDP</td><td>10 automated API/RBAC/workflow tests pass; automated screenshot and PDF generation.</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <thead>
+      <tr><th>SQLite Table</th><th>Key Columns &amp; Relationships</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>users</code></td><td><code>id (PK)</code>, <code>name</code>, <code>email (UNIQUE)</code>, <code>password_hash</code>, <code>role</code>, <code>org_name</code>, <code>neighborhood</code></td><td>Stores verified donors, NGOs, volunteers, and admins with role constraints.</td></tr>
+      <tr><td><code>sessions</code></td><td><code>token (PK)</code>, <code>user_id (FK → users)</code>, <code>expires_at</code></td><td>Server-side expiring authentication sessions backing HttpOnly cookies &amp; Bearer tokens.</td></tr>
+      <tr><td><code>food_listings</code></td><td><code>id (PK)</code>, <code>donor_id (FK)</code>, <code>category</code>, <code>quantity_kg</code>, <code>servings</code>, <code>co2e_kg</code>, <code>water_liters</code>, <code>expires_at</code>, <code>status</code></td><td>Core surplus food inventory with computed environmental metrics and dietary/allergen metadata.</td></tr>
+      <tr><td><code>claims</code></td><td><code>id (PK)</code>, <code>listing_id (UNIQUE FK)</code>, <code>recipient_id (FK)</code>, <code>volunteer_id (FK)</code>, <code>pickup_code</code>, <code>status</code></td><td>Tracks reservation, volunteer dispatch, verification code, and timestamps from claim to completion.</td></tr>
+      <tr><td><code>activity_logs</code></td><td><code>id (PK)</code>, <code>user_id (FK)</code>, <code>action</code>, <code>entity_type</code>, <code>details</code>, <code>created_at</code></td><td>Immutable audit feed powering transparency and recent activity streams.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 7: SCREENSHOTS -->
+  <div class="page-break"></div>
+  <h1 class="sec-title"><span class="num">07</span> Project Screenshots (Proof of Work)</h1>
+  <p>The following screenshots were captured directly from the running FoodBridge web application via automated headless Chrome against the live Node.js and SQLite backend.</p>
+
+  <div class="shot-block">
+    <img src="screenshots/01-home.png" alt="FoodBridge Home Interface" />
+    <div class="shot-caption"><strong>Figure 1 — Home Interface &amp; Live Impact Panel:</strong> Features the UN SDG 12 badge, clear value proposition, live SQLite KPI counters (1,435 meals rescued, 480 kg diverted, 1,007.2 kg CO₂e avoided), and urgent surplus feed preview.</div>
+  </div>
+
+  <div class="shot-block">
+    <img src="screenshots/02-marketplace.png" alt="Surplus Food Marketplace" />
+    <div class="shot-caption"><strong>Figure 2 — Live Surplus Food Marketplace:</strong> Filterable catalog with search bar, category/neighborhood dropdowns, expiry sorting, dietary chips, urgency toggle (<code>&lt; 4 hrs</code>), allergen disclosures, and custom category artwork cards.</div>
+  </div>
+
+  <div class="page-break"></div>
+  <div class="shot-block">
+    <img src="screenshots/03-auth-modal.png" alt="Authentication Modal" />
+    <div class="shot-caption"><strong>Figure 3 — Authentication &amp; Role Selection Modal:</strong> Clean tab switcher between Sign In and Registration (Donor, NGO/Recipient, Volunteer) plus instant one-click demo accounts for streamlined evaluation.</div>
+  </div>
+
+  <div class="shot-block">
+    <img src="screenshots/04-listing-detail.png" alt="Listing Detail and Claim Modal" />
+    <div class="shot-caption"><strong>Figure 4 — Listing Detail &amp; Atomic Claim Flow (NGO View):</strong> Signed in as Hope Community Kitchen, NGOs inspect pickup address, instructions, allergens, water footprint saved, and confirm a claim to generate a unique verification code.</div>
+  </div>
+
+  <div class="page-break"></div>
+  <div class="shot-block">
+    <img src="screenshots/06-post-surplus.png" alt="Post Surplus Food Form" />
+    <div class="shot-caption"><strong>Figure 5 — Donor Posting Form &amp; Live SDG 12 Impact Estimator:</strong> As donors enter weight, servings, and category, the dark-forest sidebar computes real-time meals, CO₂e avoided (50.4 kg), and water footprint saved (33,300 L).</div>
+  </div>
+
+  <div class="shot-block">
+    <img src="screenshots/07-dashboard-donor.png" alt="Donor Operations Dashboard" />
+    <div class="shot-caption"><strong>Figure 6 — Donor Operations Dashboard (GreenBite Bakery):</strong> Displays donor-specific KPIs, active/in-transit/completed batches, partner details, verification pickup codes (<code>FB-R7P2</code>, <code>FB-11X1</code>), and status action buttons.</div>
+  </div>
+
+  <div class="page-break"></div>
+  <div class="shot-block">
+    <img src="screenshots/05-dashboard-ngo.png" alt="NGO Pickup Dashboard" />
+    <div class="shot-caption"><strong>Figure 7 — NGO Pickup Dashboard (Hope Community Kitchen):</strong> Tracks claimed surplus batches, awaiting pickups with code <code>FB-K4M9</code>, rider assignments, and quick <em>Picked Up / Complete / Cancel</em> workflow controls.</div>
+  </div>
+
+  <div class="shot-block">
+    <img src="screenshots/09-guidelines.png" alt="Food Safety Guidelines and SDG 12" />
+    <div class="shot-caption"><strong>Figure 8 — Food Safety Guidelines &amp; UN SDG 12 Standards:</strong> Educates partners on hot/cold holding temperatures, allergen transparency, hygienic packaging, pickup-code verification, and CO₂e methodology.</div>
+  </div>
+
+  <div class="page-break"></div>
+  <div class="shot-block">
+    <img src="screenshots/08-impact-analytics.png" alt="SDG 12 Impact Analytics Dashboard" style="max-height:225mm;width:auto;margin:0 auto" />
+    <div class="shot-caption"><strong>Figure 9 — SDG 12 Impact Analytics &amp; Transparency Report:</strong> Full live metrics including ecological equivalents (5,246 car km offset, 559.6 trees/mo, 10,936 showers saved), Food Rescued by Category bar chart, 4-Week Rescue Momentum chart, Top Donor &amp; NGO Leaderboards, Recent Activity Feed, and CSV export button.</div>
+  </div>
+
+  <!-- SECTION 8, 9, 10 -->
+  <div class="page-break"></div>
+  <h1 class="sec-title"><span class="num">08</span> Open Source Repository &amp; Setup Guide</h1>
+  <div class="callout">
+    <strong>GitHub Repository Link:</strong> <span class="placeholder">[https://github.com/YOUR-USERNAME/foodbridge-sdg12]</span><br />
+    <small style="color:#4b5d53">Note: Replace this placeholder with your public GitHub repository URL after pushing the initialized local Git repository (`git remote add origin ... &amp;&amp; git push -u origin main`). Regenerate the PDF with <code>scripts/build-pdf.ps1</code>.</small>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>How to Run Locally</h4>
+      <p>
+        1. Install Node.js v22.5+ (tested on v24.19.0)<br />
+        2. Clone repository &amp; open project folder<br />
+        3. Run <code>npm start</code> (auto-seeds SQLite DB)<br />
+        4. Open <code>http://127.0.0.1:3000</code><br />
+        5. Run <code>npm test</code> to verify all 10 API tests
+      </p>
+    </div>
+    <div class="card">
+      <h4>Seeded Demo Credentials (Pass: <code>Demo@123</code>)</h4>
+      <p>
+        • <strong>Donor:</strong> <code>donor@foodbridge.org</code><br />
+        • <strong>NGO / Recipient:</strong> <code>ngo@foodbridge.org</code><br />
+        • <strong>Volunteer Rider:</strong> <code>volunteer@foodbridge.org</code><br />
+        • <strong>Operations Admin:</strong> <code>admin@foodbridge.org</code>
+      </p>
+    </div>
+  </div>
+
+  <h2 class="sub-title">Automated Verification Summary</h2>
+  <p>
+    Running <code>npm test</code> executes <code>scripts/smoke-test.js</code> against an isolated in-memory SQLite database and validates <strong>10 core scenarios</strong>:
+    health &amp; static asset delivery, live impact calculations, marketplace category filtering, donor authentication, listing creation with validation, RBAC enforcement (preventing donors from claiming), NGO claiming with pickup code generation, volunteer assignment → pickup → completion state transitions, real-time impact counter increment (+45 meals), and RFC-safe CSV export.
+  </p>
+
+  <h1 class="sec-title"><span class="num">09</span> Future Scope</h1>
+  <div class="grid-2">
+    <div class="card">
+      <h4>1. Live Map &amp; Multi-Stop Route Optimization</h4>
+      <p>Integrate OpenStreetMap / Leaflet geofencing so NGOs see distance-sorted pickups and volunteers receive optimized multi-stop routes reducing transport fuel emissions.</p>
+    </div>
+    <div class="card">
+      <h4>2. Real-Time Push / WhatsApp Notifications</h4>
+      <p>Send instant proximity alerts via Web Push, SMS, or WhatsApp Business API when urgent cooked-meal batches (&lt; 2 hours expiry) are posted nearby.</p>
+    </div>
+    <div class="card">
+      <h4>3. AI Surplus Forecasting &amp; Photo Screening</h4>
+      <p>Train lightweight models to help cafeterias forecast recurring surplus patterns and optionally screen uploaded meal photos for packaging integrity and labeling.</p>
+    </div>
+    <div class="card">
+      <h4>4. Progressive Web App &amp; QR Code Handoff</h4>
+      <p>Deliver an offline-first mobile PWA with installable home-screen icon and camera QR code scanning to confirm pickups even in low-connectivity loading docks.</p>
+    </div>
+    <div class="card">
+      <h4>5. Verified NGO &amp; Food Safety API Integration</h4>
+      <p>Connect official municipal food-safety/FSSAI licensing and NGO registration registries to automate partner onboarding and compliance audits.</p>
+    </div>
+    <div class="card">
+      <h4>6. Multilingual UI &amp; Automated ESG Certificates</h4>
+      <p>Support regional languages for kitchen staff and volunteers, plus generate monthly downloadable ESG / CSR tax-exemption impact certificates for recurring donors.</p>
+    </div>
+  </div>
+
+  <h1 class="sec-title"><span class="num">10</span> Conclusion &amp; References</h1>
+  <p>
+    <strong>FoodBridge</strong> demonstrates how clean, accessible full-stack engineering can translate a global UN goal — <strong>SDG 12, Target 12.3</strong> — into a tangible, everyday community workflow. By combining real-time surplus discovery, conflict-free pickup verification, role-aware coordination, and transparent ecological impact accounting, the platform makes rescuing good food faster and more accountable than throwing it away.
+  </p>
+  <ul>
+    <li><strong>United Nations Sustainable Development Goal 12:</strong> https://sdgs.un.org/goals/goal12</li>
+    <li><strong>UN Target 12.3 — Halve Global Food Waste:</strong> https://champions123.org/target-123</li>
+    <li><strong>UNEP Food Waste Index Report:</strong> https://www.unep.org/resources/publication/food-waste-index-report-2024</li>
+    <li><strong>FAO Food Wastage Footprint &amp; Climate Impact:</strong> https://www.fao.org/platform-food-loss-waste</li>
+    <li><strong>Node.js Documentation (<code>node:sqlite</code>, <code>node:crypto</code>, <code>node:http</code>):</strong> https://nodejs.org/api/</li>
+  </ul>
+
+  <div class="doc-footer-note">
+    <span>FoodBridge · UN SDG 12 Full Stack Development Final Project</span>
+    <span>Open Source · MIT License · Ready for submission on leapnextgenscholar.in</span>
+  </div>
+</body>
+</html>

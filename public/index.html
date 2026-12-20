@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodBridge — Surplus Food Rescue Platform (UN SDG 12)</title>
+  <meta name="description" content="Connecting restaurants, bakeries, caterers, and markets with verified NGOs and volunteers to rescue surplus food and advance UN SDG 12.3." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="#1B4332"/>
+            <path d="M8 17.5C8 12.5 12.5 8 19.5 8C19.5 15 15 19.5 10 19.5C9.3 19.5 8.6 19.4 8 19.2V17.5Z" fill="#74C69D"/>
+            <path d="M8 20L16 12" stroke="#FAF8F4" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="19.2" cy="19.2" r="2.2" fill="#E07A22"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>FoodBridge</strong>
+          <small>SDG 12 · Food Rescue</small>
+        </span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-nav="home" class="nav-link active">Home</a>
+        <a href="#marketplace" data-nav="marketplace" class="nav-link">Browse Surplus</a>
+        <a href="#impact" data-nav="impact" class="nav-link">Impact Analytics</a>
+        <a href="#guidelines" data-nav="guidelines" class="nav-link">Safety &amp; SDG 12</a>
+        <a href="#post" data-nav="post" class="nav-link nav-link-donor" id="navPostLink">Post Food</a>
+        <a href="#dashboard" data-nav="dashboard" class="nav-link hidden" id="navDashboardLink">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions" id="navActions">
+        <button class="btn btn-outline btn-sm" id="openAuthBtn">Sign In</button>
+        <button class="btn btn-primary btn-sm" id="openRegisterBtn">Join Free</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Mount -->
+  <main id="app" class="main-content" aria-live="polite"></main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="8" fill="#2D6A4F"/>
+              <path d="M8 17.5C8 12.5 12.5 8 19.5 8C19.5 15 15 19.5 10 19.5C9.3 19.5 8.6 19.4 8 19.2V17.5Z" fill="#B7E4C7"/>
+              <path d="M8 20L16 12" stroke="#FAF8F4" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="19.2" cy="19.2" r="2.2" fill="#E07A22"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>FoodBridge</strong>
+            <small>Zero Edible Food Wasted</small>
+          </span>
+        </div>
+        <p class="footer-copy">
+          A full-stack civic platform supporting <strong>UN Sustainable Development Goal 12 (Target 12.3)</strong> — halving per-capita global food waste through real-time local redistribution.
+        </p>
+      </div>
+
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#marketplace" data-nav="marketplace">Browse Surplus Food</a></li>
+          <li><a href="#post" data-nav="post">Donate Surplus</a></li>
+          <li><a href="#impact" data-nav="impact">Impact Analytics</a></li>
+          <li><a href="#guidelines" data-nav="guidelines">Food Safety Guidelines</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>SDG 12 Alignment</h4>
+        <ul>
+          <li>Target 12.3: Food Waste Reduction</li>
+          <li>Target 12.8: Sustainability Awareness</li>
+          <li>Verified NGO &amp; Volunteer Network</li>
+          <li>Open Source · MIT License</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 FoodBridge Open Source Project</span>
+      <span>Built with Node.js, SQLite, HTML5, CSS3 &amp; Vanilla JavaScript</span>
+    </div>
+  </footer>
+
+  <!-- Modal Container -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="modalPanel"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="assertive"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/views.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
